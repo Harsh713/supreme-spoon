@@ -46,7 +46,7 @@ const History = () => {
             <tbody>
               {history.map((entry, index) => (
                 <tr key={index} className="text-center border-t">
-                  <td className="p-3 border">{new Date(entry.timestamp).toLocaleString()}</td>
+                  <td className="p-3 border">{new Date(entry.timestamp + "Z").toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}</td>
                   <td className="p-3 border">{entry.temperature}</td>
                   <td className="p-3 border">{entry.gas_value}</td>
                   <td className="p-3 border">{entry.pir_state ? "Motion" : "No Motion"}</td>

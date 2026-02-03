@@ -17,7 +17,9 @@ const SensorChart = () => {
         console.error("Error fetching sensor history:", error);
       } else {
         const formattedData = data.map((entry) => ({
-          timestamp: new Date(entry.timestamp).toLocaleTimeString(),
+          timestamp: new Date(entry.timestamp + "Z").toLocaleTimeString("en-IN", {
+            timeZone: "Asia/Kolkata",
+          }),
           temperature: entry.temperature,
           gas: entry.gas_value,
         }));

@@ -95,7 +95,7 @@ const Dashboard = () => {
           {logs.length > 0 ? (
             logs.map((log, index) => (
               <li key={index} className="p-3 bg-gray-50 dark:bg-gray-700 rounded shadow-sm">
-                <span className="font-medium">{new Date(log.timestamp).toLocaleTimeString()}:</span>{" "}
+                <span className="font-medium">{new Date(log.timestamp + "Z").toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata" })}:</span>{" "}
                 <span className="text-red-600 dark:text-red-400 font-semibold">Temp: {log.temperature}°C</span>,{" "}
                 <span className="text-green-600 dark:text-green-400 font-semibold">Gas: {log.gas_value}</span>,{" "}
                 <span className="text-blue-600 dark:text-blue-400 font-semibold">
